@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TechnoSearch – Technology Company Discovery and TRL/MRL Assessment</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f5f7fb;--surf:#fff;--ink:#0d1a2d;--mute:#5a6b82;--line:#e0e6ef;--acc:#0b8f8e;--acc2:#1d4ed8;--hero:#0a1c36;--chip:#e6f4f4;--shadow:0 6px 24px #0a1c3614}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a111e;--surf:#111b2c;--ink:#e8eef8;--mute:#95a5bd;--line:#21304a;--acc:#2dd4bf;--acc2:#6ea8fe;--hero:#060d1a;--chip:#12303a;--shadow:0 6px 24px #0008}}
+:root[data-theme="dark"]{--bg:#0a111e;--surf:#111b2c;--ink:#e8eef8;--mute:#95a5bd;--line:#21304a;--acc:#2dd4bf;--acc2:#6ea8fe;--hero:#060d1a;--chip:#12303a;--shadow:0 6px 24px #0008}
+*{box-sizing:border-box}html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc2);text-decoration:none}h1,h2,h3,h4{line-height:1.25;margin:0}
+.wrap{max-width:1240px;margin:auto;padding:0 5%}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--hero);color:#fff;border-bottom:1px solid #ffffff1a}
+header .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:20px;letter-spacing:.2px}.brand span{color:#2dd4bf}
+nav{margin-left:auto;display:flex;gap:2px;align-items:center}
+nav a{color:#c8d5e8;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500}nav a:hover,nav a.on{background:#ffffff1c;color:#fff}
+nav .cnt{background:#2dd4bf;color:#06202a;border-radius:99px;font-size:11px;padding:0 7px;margin-left:4px;font-weight:700}
+.ibtn{background:transparent;border:1px solid #ffffff33;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+#burger{display:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc2);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:14px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:6px 12px;font-size:13px}.btn.ghost{background:#ffffff1f;color:#fff}.btn.danger{background:#dc2626}.btn:hover{filter:brightness(1.08)}
+.hero{background:radial-gradient(900px 400px at 85% 0,#14577a55,transparent),var(--hero);color:#fff;padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(28px,4.4vw,48px);letter-spacing:-.5px}.hero h1 em{font-style:normal;color:#2dd4bf}
+.hero p{color:#b9c9de;font-size:17px;margin:14px 0 24px;max-width:560px}
+.sbox{display:flex;gap:8px;background:var(--surf);padding:7px;border-radius:14px;box-shadow:0 14px 40px #0007}
+.sbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px;padding:10px 12px}
+.ex{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.ex button{background:#ffffff14;color:#d6e2f2;border:1px solid #ffffff2e;border-radius:99px;padding:4px 12px;cursor:pointer;font-size:12.5px}
+.pagehead{background:linear-gradient(135deg,var(--hero),#0f3d5e);color:#fff;padding:44px 0}.pagehead p{color:#b9c9de;margin:8px 0 0;max-width:720px}
+.crumb{font-size:13px;color:#8fb0d0;margin-bottom:8px}.crumb a{color:#8fd8d6}
+section.s{padding:56px 0}section.alt{background:var(--surf);border-block:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px;flex-wrap:wrap}.sh h2{font-size:26px}.sh p{color:var(--mute);margin:4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-34px;position:relative}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}.stat b{font-size:28px;display:block}.stat span{color:var(--mute);font-size:13px}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.g3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}.card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}.card h3{font-size:17px}.card p{margin:0;color:var(--mute);font-size:13.5px}
+.dcard .ban{height:92px;position:relative;display:flex;align-items:flex-end;padding:12px;color:#fff}.dcard .ban svg.ic{width:34px;height:34px;position:relative}
+.ban .pat{position:absolute;inset:0;opacity:.25}
+.row{display:flex;align-items:center;gap:12px}.meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute);flex-wrap:wrap}
+.tag{display:inline-block;background:var(--chip);color:var(--ink);border-radius:6px;padding:2px 8px;font-size:12px;margin:0 4px 4px 0}
+.pill{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;border-radius:99px;padding:2px 9px;background:#1d4ed81f;color:var(--acc2)}
+.sc{display:flex;gap:8px}.sc div{flex:1;border-radius:10px;padding:7px 10px;color:#fff;font-size:11.5px;display:flex;justify-content:space-between;align-items:center}.sc b{font-size:19px}.sc .t{background:linear-gradient(135deg,#1d4ed8,#0b8f8e)}.sc .m{background:linear-gradient(135deg,#6d28d9,#be185d)}
+.steps{counter-reset:s}.step{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:22px}.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;background:var(--acc);color:#06202a;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.step h4{margin:6px 0}.step p{margin:0;color:var(--mute);font-size:14px}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:start}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:80px}
+label.l{display:block;font-size:11.5px;font-weight:700;color:var(--mute);margin:14px 0 5px;text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea{font:inherit}.inp,.panel select,.panel input[type=number]{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.rng{display:flex;gap:6px;align-items:center}
+.empty{padding:44px;text-align:center;background:var(--surf);border:1px dashed var(--line);border-radius:14px;color:var(--mute)}
+.bars .b{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;margin:7px 0;font-size:13px}.bars .tr{background:var(--line);border-radius:6px;height:12px;overflow:hidden}.bars .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:6px}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:20px}
+.seg{display:flex;gap:4px;margin:8px 0}.seg i{flex:1;height:14px;border-radius:4px;background:var(--line)}.seg i.on.t{background:linear-gradient(90deg,#1d4ed8,#0b8f8e)}.seg i.on.m{background:linear-gradient(90deg,#6d28d9,#be185d)}
+.tw{overflow-x:auto;background:var(--surf);border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:520px}th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}th{background:var(--chip);font-size:13px}tr:last-child td{border-bottom:0}
+.prof{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.form .inp{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.ck{display:flex;align-items:center;gap:8px;font-size:14px}
+.more{text-align:center;margin-top:20px}
+.cta{background:linear-gradient(135deg,#0f3d5e,#0b8f8e);color:#fff;border-radius:18px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.cta p{color:#d3eceb;margin:6px 0 0}
+footer{background:var(--hero);color:#9fb2cc;padding:44px 0 20px;margin-top:20px}footer .fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}footer h4{color:#fff;margin-bottom:10px;font-size:14px}footer a{display:block;color:#9fb2cc;font-size:13.5px;padding:3px 0}footer small{display:block;border-top:1px solid #ffffff1a;margin-top:28px;padding-top:16px;font-size:12.5px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.person{text-align:center;padding:20px}.av{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px;background:linear-gradient(135deg,var(--acc2),var(--acc))}
+.note{font-size:12.5px;color:var(--mute)}
+@media(max-width:900px){.hero .wrap,.layout,.prof,footer .fg{grid-template-columns:1fr}.panel{position:static}.stats{grid-template-columns:repeat(2,1fr)}.hero svg.art{display:none}
+ nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--hero);flex-direction:column;align-items:stretch;padding:10px 5%}nav.open{display:flex}#burger{display:block;margin-left:auto}.hdr-r{display:none}.bars .b{grid-template-columns:100px 1fr 30px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#home" id="logo"></a>
+<nav id="nav"><a href="#home" data-p="home">Home</a><a href="#domains" data-p="domains">Domains</a><a href="#companies" data-p="companies">Companies</a><a href="#compare" data-p="compare">Compare<span class="cnt" id="cc">0</span></a><a href="#guide" data-p="guide">TRL / MRL</a><a href="#about" data-p="about">About</a><a href="#admin" data-p="admin">Admin</a></nav>
+<button class="ibtn hdr-r" id="theme" aria-label="Toggle theme">Theme</button>
+<button class="ibtn" id="burger" aria-label="Menu">Menu</button>
+</div></header>
+<div id="app"></div>
+<footer><div class="wrap"><div class="fg">
+<div><div class="brand" id="flogo"></div><p style="font-size:13.5px;max-width:340px">An AI-powered platform for technology company discovery, framework-based classification and TRL/MRL readiness assessment across sixteen deep-tech domains.</p></div>
+<div><h4>Platform</h4><a href="#domains">Domains</a><a href="#companies">Company directory</a><a href="#compare">Compare</a></div>
+<div><h4>Resources</h4><a href="#guide">TRL / MRL guide</a><a href="#about">About the project</a><a href="#admin">Administration</a></div>
+<div><h4>Inspired by</h4><a href="https://www.techsagar.in/" rel="noopener" target="_blank">TechSagar (NCSC and DSCI)</a><a href="https://www.dsci.in/" rel="noopener" target="_blank">Data Security Council of India</a></div>
+</div><small>© 2026 TechnoSearch · Department of Computer Science and Engineering, Noida International University. All company records are fictional demo data for the prototype.</small></div></footer>
+
+<script>
+"use strict";
+const DOMS=[
+["Quantum Technology","Qubit Photon Entangle Quanta Cryo Superpos Helix Lattice","Qiskit,Cirq,PennyLane,Q#","Quantum computing,Quantum communication,Quantum sensing,Error correction,Cryogenic control,Quantum algorithms"],
+["Robotics & Autonomous Systems","Robo Auton Mecha Drone Kinetic Pilot Rover Actuate","ROS 2,Gazebo,MoveIt,PX4","Autonomous navigation,Robotic manipulation,UAV systems,Machine perception,Swarm robotics,Warehouse automation"],
+["Semiconductors & Microelectronics","Silic Chip Wafer Transis Fabric Gate Die Substrate","Cadence,RISC-V,SystemVerilog,OpenROAD","ASIC design,FPGA prototyping,Wafer fabrication,Power electronics,Chip packaging,Analog IC design"],
+["Advanced Materials & Nanotechnology","Nano Graphene Poly Mater Alloy Ceram Compo Thinfilm","LAMMPS,Materials Studio,COMSOL,VASP","Nanocoatings,Graphene composites,Smart polymers,Battery materials,Thin films,Materials simulation"],
+["Advanced Connectivity & Networks","Net Link Wave Spectra Signal Band Mesh Relay","5G Core,O-RAN,ns-3,SDN","5G and 6G,Open RAN,Satellite broadband,Network slicing,Wireless mesh,Optical networks"],
+["Cloud, Edge & Distributed Computing","Cloud Edge Nimbus Grid Cluster Stratus Node Fabric","Kubernetes,Docker,OpenStack,Terraform","Container orchestration,Edge computing,Serverless platforms,Hybrid cloud,Distributed storage,Cloud cost optimization"],
+["Cybersecurity & Digital Trust","Cyber Shield Cipher Trust Sentinel Vault Guard Aegis","Zero Trust,OWASP ZAP,Suricata,OpenSSL","Threat detection,Identity management,Post-quantum cryptography,Secure software supply chain,Digital forensics,Privacy engineering"],
+["Data Engineering & Applied Analytics","Data Insight Stream Lake Metric Pipeline Vector Prism","Apache Spark,Kafka,Airflow,dbt","Data pipelines,Real-time analytics,Data warehousing,Business intelligence,Data governance,Predictive modelling"],
+["Sensors, IoT & Embedded Intelligence","Sense Pulse Embed Probe Telemetry Node Gauge Beacon","Zephyr,FreeRTOS,MQTT,TinyML","Industrial IoT,Smart sensors,Edge AI devices,Wearables,Asset tracking,Embedded firmware"],
+["Biotechnology & Synthetic Biology","Bio Gene Cell Helix Enzyme Protein Genome Vita","CRISPR toolkits,Biopython,AlphaFold,Benchling","Genomics,Protein engineering,Diagnostics,Bioprocessing,Gene editing,Synthetic pathways"],
+["Advanced Manufacturing & Industry 4.0","Fab Forge Mill Smart Additive Cast Press Assembl","Siemens NX,OPC UA,Digital Twin,ROS Industrial","Additive manufacturing,Digital twins,Predictive maintenance,Smart factory,Industrial robotics,Precision machining"],
+["Space & Geospatial Technologies","Orbit Geo Astra Terra Lunar Apogee Stellar Nadir","GDAL,QGIS,cFS,Orekit","Earth observation,Small satellites,Launch systems,Geospatial analytics,Remote sensing,Ground stations"],
+["AI & Foundation Models","Neuro Cogni Sage Mind Synapse Tensor Logic Cortex","PyTorch,TensorFlow,JAX,Hugging Face","Large language models,Computer vision,Speech recognition,Reinforcement learning,Machine translation,MLOps"],
+["Immersive Computing & Human-Machine Interfaces","Immers Vista Haptic Holo Lumen Avatar Spatial Gesture","Unity,Unreal Engine,OpenXR,WebXR","Augmented reality,Virtual reality,Haptic feedback,Gesture control,Spatial computing,Brain-computer interfaces"],
+["Clean Energy & Sustainability","Solar Green Volt Eco Hydro Terra Carbon Flux","PVLib,OpenModelica,HOMER,PyPSA","Solar photovoltaics,Energy storage,Green hydrogen,Smart grids,Carbon capture,Electric mobility"],
+["Blockchain & Decentralized Technologies","Chain Ledger Block Token Consensus Node Mint Proof","Ethereum,Hyperledger,Solidity,IPFS","Smart contracts,Distributed ledgers,Supply chain traceability,Digital identity,Tokenization,Decentralized storage"]
+].map((d,i)=>({i,name:d[0],stems:d[1].split(" "),fw:d[2].split(","),caps:d[3].split(","),hue:(i*23+190)%360}));
+const TYPES=["Company","Startup","Academia","R&D Centre"],SUF={Company:["Systems","Technologies","Dynamics","Industries","Solutions","Labs","Works","Innovations"],Startup:["Labs","AI","Works","Ventures","Dynamics","Logic","Systems","Technologies"]};
+const CITY=[["Bengaluru","Karnataka"],["Hyderabad","Telangana"],["Pune","Maharashtra"],["Noida","Uttar Pradesh"],["Chennai","Tamil Nadu"],["Mumbai","Maharashtra"],["New Delhi","Delhi"],["Kolkata","West Bengal"],["Ahmedabad","Gujarat"],["Thiruvananthapuram","Kerala"],["Gurugram","Haryana"],["Kanpur","Uttar Pradesh"]];
+const FUND=["Bootstrapped","Seed","Series A/B","Series C and later"];
+let seed=2026;const rnd=()=>(seed=(seed*1664525+1013904223)%4294967296)/4294967296,ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pick=a=>a[ri(0,a.length-1)];
+const clip=(v,a,b)=>Math.max(a,Math.min(b,Math.round(v)));
+function score(s){const age=2026-s.year,sec=Math.min(s.res/60,1)*.5+Math.min(age/15,1)*.5+s.fund*.3;
+ return{trl:clip(1+Math.min(s.pub*.12,1.8)+Math.min(s.pat*.2,1.5)+(s.prod?2.4:0)+(s.pilot?1.8:0)+sec,1,9),
+ mrl:clip(1+Math.min(s.pat*.1,.8)+(s.prod?2:0)+(s.pilot?1.5:0)+(s.mfg?2.8:0)+s.fund*.6+Math.min(age/15,1)*1.2+Math.min(s.res/80,1),1,10)}}
+let companies=[],uid=0;
+function mk(o){const c={id:++uid,...o,...score(o)};c.text=[c.name,DOMS[c.d].name,c.type,c.city,...c.fw,...c.caps].join(" ").toLowerCase();return c}
+DOMS.forEach(d=>d.stems.forEach((st,k)=>{const r=rnd(),type=r<.5?"Company":r<.75?"Startup":r<.87?"Academia":"R&D Centre";
+ const name=type==="Academia"?st+" Institute of Technology":type==="R&D Centre"?st+" Research Centre":st+" "+pick(SUF[type]);
+ const fw=d.fw.filter(()=>rnd()>.35);if(!fw.length)fw.push(d.fw[0]);const caps=d.caps.filter(()=>rnd()>.45);if(caps.length<2)caps.push(d.caps[0],d.caps[1]);
+ const ct=pick(CITY),ac=type==="Academia"||type==="R&D Centre";
+ companies.push(mk({name,d:d.i,type,fw,caps:[...new Set(caps)],city:ct[0],state:ct[1],res:ac?ri(30,220):ri(6,140),year:ac?ri(1985,2012):ri(2006,2024),pub:ac?ri(8,25):ri(0,14),pat:ri(0,14),prod:ac?rnd()>.8:rnd()>.4,pilot:rnd()>.5,mfg:ac?false:rnd()>.55,fund:ac?0:ri(0,3),
+ desc:`${name} is ${type==="Academia"?"an academic institution":type==="R&D Centre"?"a research and development centre":type==="Startup"?"an emerging startup":"an established technology company"} based in ${ct[0]}, ${ct[1]}, working in ${d.name.toLowerCase()}. Its focus areas include ${caps.slice(0,3).join(", ").toLowerCase()}.`}))}));
+// ---------- helpers ----------
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sel=new Set(),dom=i=>DOMS[i],avg=(a,f)=>a.length?(a.reduce((x,c)=>x+f(c),0)/a.length).toFixed(1):"–";
+const LOGO=(s=34)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><path d="M20 2 36 11v18L20 38 4 29V11z" fill="url(#lg${s})"/><circle cx="19" cy="19" r="7" fill="none" stroke="#fff" stroke-width="2.6"/><path d="m24.5 24.5 6 6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="19" cy="19" r="2" fill="#fff"/></svg>`;
+const IC=["<circle cx='12' cy='12' r='2'/><ellipse cx='12' cy='12' rx='10' ry='4'/><ellipse cx='12' cy='12' rx='10' ry='4' transform='rotate(60 12 12)'/><ellipse cx='12' cy='12' rx='10' ry='4' transform='rotate(120 12 12)'/>",
+"<rect x='5' y='8' width='14' height='11' rx='2'/><circle cx='9.5' cy='13' r='1.2'/><circle cx='14.5' cy='13' r='1.2'/><path d='M12 8V4M9 19v2M15 19v2'/>",
+"<rect x='7' y='7' width='10' height='10' rx='1'/><path d='M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4'/>",
+"<path d='M12 3 20 7.5v9L12 21l-8-4.500v-9z'/><path d='M12 12 4 7.500M12 12l8-4.500M12 12v9'/>",
+"<path d='M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.500 16.500a5 5 0 0 1 7 0'/><circle cx='12' cy='20' r='1'/>",
+"<path d='M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.500 4.300 4.300 0 0 1 17.500 18z'/>",
+"<path d='M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z'/><path d='m8.500 12 2.500 2.500 4.500-5'/>",
+"<rect x='4' y='12' width='3.500' height='8'/><rect x='10.500' y='7' width='3.500' height='13'/><rect x='17' y='3' width='3.500' height='17'/>",
+"<circle cx='12' cy='12' r='2'/><path d='M7.500 7.500a6 6 0 0 0 0 9M16.500 7.500a6 6 0 0 1 0 9M4.500 4.500a10 10 0 0 0 0 15M19.500 4.500a10 10 0 0 1 0 15'/>",
+"<path d='M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6M8 7h8M8 17h8M7.500 12h9'/>",
+"<circle cx='12' cy='12' r='3.500'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100'/>",
+"<circle cx='9' cy='15' r='5'/><ellipse cx='9' cy='15' rx='9' ry='2.500' transform='rotate(-30 9 15)'/><circle cx='18' cy='6' r='2'/>",
+"<circle cx='6' cy='7' r='2'/><circle cx='6' cy='17' r='2'/><circle cx='18' cy='12' r='2.500'/><circle cx='12' cy='12' r='2'/><path d='M8 7l2.500 4M8 17l2.500-4M14 12h1.500M12 3v4'/>",
+"<rect x='3' y='8' width='18' height='9' rx='3'/><circle cx='8.500' cy='12.500' r='2'/><circle cx='15.500' cy='12.500' r='2'/>",
+"<path d='M13 2 5 14h6l-1 8 9-12h-6z'/>",
+"<rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><path d='M10 6.500h4M17.500 10v4M6.500 10v4a3 3 0 0 0 3 3H14'/>"];
+const ICON=(i,s=34)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[i]}</svg>`;
+const PAT=h=>`<svg class="pat" width="100%" height="100%" aria-hidden="true"><defs><pattern id="p${h}" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#fff"/><path d="M2 2 26 26" stroke="#fff" stroke-width=".5"/></pattern></defs><rect width="100%" height="100%" fill="url(#p${h})"/></svg>`;
+const BAN=(i,h=96)=>`style="background:linear-gradient(135deg,hsl(${dom(i).hue} 70% 28%),hsl(${(dom(i).hue+40)%360} 65% 42%));height:${h}px"`;
+const MONO=(c,s=44)=>{const h=(c.d*23+c.id*37)%360,ini=c.name.split(" ").slice(0,2).map(w=>w[0]).join("");return `<svg width="${s}" height="${s}" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="hsl(${h} 60% 38%)"/><rect x="1.500" y="1.500" width="41" height="41" rx="9.500" fill="none" stroke="#fff" stroke-opacity=".25"/><text x="22" y="28.500" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#fff">${esc(ini)}</text></svg>`};
+const ART=`<svg class="art" viewBox="0 0 520 380" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient><pattern id="gr" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern></defs>
+<rect x="10" y="10" width="500" height="360" rx="22" fill="#0d2745" stroke="#ffffff22"/><rect x="10" y="10" width="500" height="360" rx="22" fill="url(#gr)"/>
+<g stroke="#2dd4bf" stroke-opacity=".55" stroke-width="1.500" fill="none"><path d="M120 110 260 190 400 100M260 190 190 290M260 190 410 270M120 110 190 290M400 100 410 270"/></g>
+<g fill="url(#ag)"><circle cx="120" cy="110" r="16"/><circle cx="400" cy="100" r="13"/><circle cx="260" cy="190" r="24"/><circle cx="190" cy="290" r="14"/><circle cx="410" cy="270" r="17"/></g>
+<circle cx="260" cy="190" r="9" fill="none" stroke="#fff" stroke-width="2.500"/><path d="m267 197 8 8" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/>
+<g><rect x="34" y="36" width="170" height="52" rx="10" fill="#10335a" stroke="#ffffff2a"/><text x="48" y="58" fill="#8fb0d0" font-size="11" font-family="system-ui">TRL ESTIMATE</text><rect x="48" y="66" width="140" height="8" rx="4" fill="#ffffff1c"/><rect x="48" y="66" width="104" height="8" rx="4" fill="#2dd4bf"/></g>
+<g><rect x="316" y="296" width="170" height="52" rx="10" fill="#10335a" stroke="#ffffff2a"/><text x="330" y="318" fill="#8fb0d0" font-size="11" font-family="system-ui">MRL ESTIMATE</text><rect x="330" y="326" width="140" height="8" rx="4" fill="#ffffff1c"/><rect x="330" y="326" width="88" height="8" rx="4" fill="#a78bfa"/></g></svg>`;
+const bars=(rows)=>{const mx=Math.max(...rows.map(r=>r[1]),1);return `<div class="bars">${rows.map(r=>`<div class="b"><span>${esc(r[0])}</span><div class="tr"><i style="width:${r[1]/mx*100}%"></i></div><b>${r[1]}</b></div>`).join("")}</div>`};
+const seg=(v,n,k)=>`<div class="seg">${Array.from({length:n},(_,i)=>`<i class="${i<v?"on "+k:""}"></i>`).join("")}</div>`;
+const tags=a=>a.map(x=>`<span class="tag">${esc(x)}</span>`).join("");
+const cardHTML=c=>`<article class="card"><div class="body"><div class="row">${MONO(c)}<div style="min-width:0"><h3><a href="#company-${c.id}" style="color:inherit">${esc(c.name)}</a></h3><span class="note">${esc(c.city)}, ${esc(c.state)}</span></div></div>
+<div class="meta"><span class="pill">${esc(c.type)}</span><span>${esc(dom(c.d).name)}</span></div><p>${esc(c.desc.split(". ")[1]||c.desc)}</p><div>${tags(c.fw.slice(0,3))}</div>
+<div class="sc"><div class="t"><span>TRL</span><b>${c.trl}</b></div><div class="m"><span>MRL</span><b>${c.mrl}</b></div></div>
+<div class="meta"><span>${c.res} researchers · est. ${c.year}</span><label class="ck"><input type="checkbox" data-cmp="${c.id}" ${sel.has(c.id)?"checked":""}> Compare</label></div></div></article>`;
+// ---------- search ----------
+const S={q:"",d:-1,fw:"",type:"",t1:1,t2:9,m1:1,m2:10,sort:"rel",page:1};
+const STOP=new Set("the a an of in with and or for to companies company that have has are is working on using use by at level startups startup".split(" "));
+const tok=s=>(s.toLowerCase().match(/[a-z0-9+#]+/g)||[]).filter(w=>!STOP.has(w));
+function parseQ(raw){const m={min:{},max:{}};m.text=raw.replace(/\b(trl|mrl)\s*(?:of\s*)?(above|over|greater than|>=|>|at least|minimum|below|under|less than|<=|<|exactly|=)?\s*(\d+)/gi,(_,k,op,n)=>{k=k.toLowerCase();n=+n;op=(op||"=").toLowerCase();
+ if(/^(above|over|greater than|>)$/.test(op))m.min[k]=n+1;else if(/^(at least|minimum|>=)$/.test(op))m.min[k]=n;else if(/^(below|under|less than|<)$/.test(op))m.max[k]=n-1;else if(op==="<=")m.max[k]=n;else{m.min[k]=n;m.max[k]=n}return" "});return m}
+function sem(q,c){const a=tok(q);if(!a.length)return 1;const b=tok(c.text),bs=new Set(b);let h=0;a.forEach(w=>{if(bs.has(w))h++;else if(w.length>3&&b.some(x=>x.length>3&&(x.startsWith(w.slice(0,4))||w.startsWith(x.slice(0,4)))))h+=.6});return h/Math.sqrt(a.length*Math.max(b.length,1))}
+function results(){const m=parseQ(S.q),has=tok(m.text).length,t1=Math.max(S.t1,m.min.trl||1),t2=Math.min(S.t2,m.max.trl??9),m1=Math.max(S.m1,m.min.mrl||1),m2=Math.min(S.m2,m.max.mrl??10);
+ const r=companies.map(c=>({c,s:sem(m.text,c)})).filter(({c,s})=>(S.d<0||c.d===S.d)&&(!S.fw||c.fw.includes(S.fw))&&(!S.type||c.type===S.type)&&c.trl>=t1&&c.trl<=t2&&c.mrl>=m1&&c.mrl<=m2&&(!has||s>.05));
+ const f=S.sort;r.sort((a,b)=>f==="trl"?b.c.trl-a.c.trl:f==="mrl"?b.c.mrl-a.c.mrl:f==="res"?b.c.res-a.c.res:f==="name"?a.c.name.localeCompare(b.c.name):b.s-a.s);return r}
+// ---------- pages ----------
+const PAGES={
+home(){const top=[...companies].sort((a,b)=>b.trl+b.mrl-a.trl-a.mrl).slice(0,6);
+ return `<section class="hero"><div class="wrap"><div><span class="pill" style="background:#2dd4bf22;color:#2dd4bf">AI-powered discovery</span><h1 style="margin-top:14px">Find the technology companies that are <em>ready</em> for what is next</h1>
+<p>Search sixteen deep-tech domains in plain English, filter by the frameworks companies build on, and compare their Technology and Manufacturing Readiness Levels side by side.</p>
+<form class="sbox" id="hs"><input id="hq" placeholder="e.g. quantum computing companies with TRL above 6" autocomplete="off"><button class="btn">Search</button></form>
+<div class="ex">${["quantum computing with TRL above 5","AI startups using PyTorch","robotics with MRL at least 6","blockchain Hyperledger"].map(x=>`<button data-ex="${x}">${x}</button>`).join("")}</div></div>${ART}</div></section>
+<div class="wrap"><div class="stats"><div class="stat"><b>${companies.length}</b><span>Entities profiled</span></div><div class="stat"><b>16</b><span>Technology domains</span></div><div class="stat"><b>${new Set(companies.flatMap(c=>c.fw)).size}</b><span>Frameworks tracked</span></div><div class="stat"><b>${companies.reduce((a,c)=>a+c.res,0).toLocaleString()}</b><span>Researchers</span></div></div></div>
+<section class="s"><div class="wrap"><div class="sh"><div><h2>Explore by domain</h2><p>Sixteen focus areas, each with its own frameworks and niche capabilities.</p></div><a class="btn alt sm" href="#domains">View all domains</a></div>
+<div class="grid g4">${DOMS.slice(0,8).map(domCard).join("")}</div></div></section>
+<section class="s alt"><div class="wrap"><div class="sh"><div><h2>How TechnoSearch works</h2><p>From public signals to a ranked, comparable shortlist.</p></div></div>
+<div class="grid g4" style="margin-top:20px"><div class="step"><h4>Collect</h4><p>Company metadata, frameworks, publications and patents are gathered into a structured dataset.</p></div><div class="step"><h4>Score</h4><p>A weighted rule-based engine estimates TRL (1–9) and MRL (1–10) from observable signals.</p></div><div class="step"><h4>Search</h4><p>Natural-language queries are matched semantically and mapped to readiness filters.</p></div><div class="step"><h4>Compare</h4><p>Shortlist companies and view domain, frameworks, TRL and MRL side by side.</p></div></div></div></section>
+<section class="s"><div class="wrap"><div class="sh"><div><h2>Most mature profiles</h2><p>Highest combined readiness in the current dataset.</p></div><a class="btn alt sm" href="#companies">Browse directory</a></div><div class="grid g3">${top.map(cardHTML).join("")}</div></div></section>
+<section class="s alt"><div class="wrap"><div class="sh"><div><h2>Readiness across the ecosystem</h2><p>Distribution of estimated TRL across all profiled entities.</p></div></div><div class="box">${bars([1,2,3,4,5,6,7,8,9].map(t=>["TRL "+t,companies.filter(c=>c.trl===t).length]))}</div></div></section>
+<section class="s"><div class="wrap"><div class="cta"><div><h2>Shortlist partners, investees and collaborators</h2><p>Open the directory and combine domain, framework and readiness filters.</p></div><a class="btn ghost" href="#companies">Open directory</a></div></div></section>`},
+domains(){return `<div class="pagehead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Domains</div><h1>Technology domains</h1><p>Sixteen deep-tech areas covering the capabilities that shape national and industrial strategy.</p></div></div>
+<section class="s"><div class="wrap"><div class="grid g4">${DOMS.map(domCard).join("")}</div></div></section>`},
+domain(id){const d=dom(id);if(!d)return PAGES.domains();const L=companies.filter(c=>c.d===id),fw=d.fw.map(f=>[f,L.filter(c=>c.fw.includes(f)).length]);
+ return `<div class="pagehead" style="background:linear-gradient(135deg,hsl(${d.hue} 70% 22%),hsl(${(d.hue+40)%360} 60% 32%))"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / <a href="#domains">Domains</a> / ${esc(d.name)}</div><div class="row">${ICON(id,48)}<h1>${esc(d.name)}</h1></div><p>${L.length} profiled entities · ${L.reduce((a,c)=>a+c.res,0)} researchers · average TRL ${avg(L,c=>c.trl)} · average MRL ${avg(L,c=>c.mrl)}</p></div></div>
+<section class="s"><div class="wrap"><div class="grid g2"><div class="box"><h3>Niche capabilities</h3><p class="note">Capability tags used to classify entities in this domain.</p>${tags(d.caps)}</div><div class="box"><h3>Frameworks and platforms</h3><p class="note">Select a framework to filter the directory.</p>${d.fw.map(f=>`<button class="btn alt sm" style="margin:0 6px 6px 0" data-fw="${esc(f)}" data-d="${id}">${esc(f)}</button>`).join("")}</div></div>
+<div class="grid g2" style="margin-top:16px"><div class="box"><h3>Framework adoption</h3>${bars(fw)}</div><div class="box"><h3>TRL distribution</h3>${bars([1,2,3,4,5,6,7,8,9].map(t=>["TRL "+t,L.filter(c=>c.trl===t).length]))}</div></div>
+<div class="sh" style="margin-top:40px"><div><h2>Entities in this domain</h2></div></div><div class="grid g3">${L.sort((a,b)=>b.trl-a.trl).map(cardHTML).join("")}</div></div></section>`},
+companies(){return `<div class="pagehead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Companies</div><h1>Company directory</h1><p>Search in natural language and refine by domain, framework, entity type and readiness.</p></div></div>
+<section class="s"><div class="wrap"><div class="sbox" style="box-shadow:var(--shadow);margin-bottom:22px"><input id="dq" value="${esc(S.q)}" placeholder="Try: robotics companies with MRL above 5" autocomplete="off"><button class="btn" id="dgo">Search</button></div>
+<div class="layout"><aside class="panel"><b>Filters</b>
+<label class="l" for="fd">Domain</label><select id="fd"><option value="-1">All domains</option>${DOMS.map(d=>`<option value="${d.i}" ${S.d===d.i?"selected":""}>${esc(d.name)}</option>`).join("")}</select>
+<label class="l" for="ff">Framework</label><select id="ff"></select>
+<label class="l" for="ft">Entity type</label><select id="ft"><option value="">All types</option>${TYPES.map(t=>`<option ${S.type===t?"selected":""}>${t}</option>`).join("")}</select>
+<label class="l">TRL range (1–9)</label><div class="rng"><input type="number" id="t1" min="1" max="9" value="${S.t1}">–<input type="number" id="t2" min="1" max="9" value="${S.t2}"></div>
+<label class="l">MRL range (1–10)</label><div class="rng"><input type="number" id="m1" min="1" max="10" value="${S.m1}">–<input type="number" id="m2" min="1" max="10" value="${S.m2}"></div>
+<label class="l" for="fs">Sort by</label><select id="fs">${[["rel","Relevance"],["trl","TRL (high to low)"],["mrl","MRL (high to low)"],["res","Researchers"],["name","Name"]].map(o=>`<option value="${o[0]}" ${S.sort===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>
+<p><button class="btn alt sm" id="reset">Reset filters</button></p></aside><div><div class="sh" style="margin-bottom:12px"><span id="cnt" class="note"></span><a class="btn sm" href="#compare">Compare selected</a></div><div id="res"></div></div></div></div></section>`},
+company(id){const c=companies.find(x=>x.id===id);if(!c)return `<section class="s"><div class="wrap"><div class="empty">This company could not be found. It may have been removed. <a href="#companies">Back to the directory</a></div></div></section>`;
+ const d=dom(c.d),sim=companies.filter(x=>x.d===c.d&&x.id!==c.id).slice(0,3);
+ return `<div class="pagehead" style="background:linear-gradient(135deg,hsl(${d.hue} 70% 22%),hsl(${(d.hue+40)%360} 60% 32%))"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / <a href="#companies">Companies</a> / ${esc(c.name)}</div><div class="row">${MONO(c,64)}<div><h1>${esc(c.name)}</h1><p style="margin:4px 0 0">${esc(c.type)} · ${esc(c.city)}, ${esc(c.state)} · <a href="#domain-${c.d}" style="color:#8fd8d6">${esc(d.name)}</a></p></div></div></div></div>
+<section class="s"><div class="wrap"><div class="prof"><div style="display:grid;gap:16px;align-content:start"><div class="box"><h3>Overview</h3><p>${esc(c.desc)}</p><div class="grid g4" style="margin-top:8px"><div><span class="note">Founded</span><br><b>${c.year}</b></div><div><span class="note">Researchers</span><br><b>${c.res}</b></div><div><span class="note">Publications</span><br><b>${c.pub}</b></div><div><span class="note">Patents</span><br><b>${c.pat}</b></div><div><span class="note">Funding stage</span><br><b>${FUND[c.fund]}</b></div></div></div>
+<div class="box"><h3>Niche capabilities</h3><div style="margin-top:8px">${tags(c.caps)}</div><h3 style="margin-top:14px">Frameworks used</h3><div style="margin-top:8px">${tags(c.fw)}</div></div>
+<div class="box"><h3>Scoring signals</h3><div class="tw" style="border:0"><table><tr><th>Signal</th><th>Value</th><th>Influences</th></tr><tr><td>Publications</td><td>${c.pub}</td><td>TRL</td></tr><tr><td>Patents</td><td>${c.pat}</td><td>TRL, MRL</td></tr><tr><td>Public product</td><td>${c.prod?"Yes":"No"}</td><td>TRL, MRL</td></tr><tr><td>Pilot deployment</td><td>${c.pilot?"Yes":"No"}</td><td>TRL, MRL</td></tr><tr><td>Manufacturing partnership</td><td>${c.mfg?"Yes":"No"}</td><td>MRL</td></tr><tr><td>Funding, team size, age</td><td>${FUND[c.fund]}, ${c.res}, ${2026-c.year} yrs</td><td>Secondary</td></tr></table></div></div></div>
+<div style="display:grid;gap:16px;align-content:start"><div class="box"><h3>Readiness assessment</h3><p class="note" style="margin:2px 0 10px">Estimated from public signals; not an audited assessment.</p><b>TRL ${c.trl} / 9</b>${seg(c.trl,9,"t")}<b>MRL ${c.mrl} / 10</b>${seg(c.mrl,10,"m")}<button class="btn ${sel.has(c.id)?"danger":""}" style="margin-top:10px;width:100%;justify-content:center" data-tog="${c.id}">${sel.has(c.id)?"Remove from comparison":"Add to comparison"}</button></div></div></div>
+<div class="sh" style="margin-top:40px"><div><h2>Similar entities</h2><p>Others working in ${esc(d.name)}.</p></div></div><div class="grid g3">${sim.map(cardHTML).join("")}</div></div></section>`},
+compare(){const L=companies.filter(c=>sel.has(c.id));
+ const body=L.length<2?`<div class="empty">Select at least two entities using the “Compare” checkbox on any card or profile. ${L.length?"You have selected "+L.length+".":""}<br><br><a class="btn" href="#companies">Browse the directory</a></div>`:
+ `<div class="tw"><table><tr><th></th>${L.map(c=>`<th><a href="#company-${c.id}">${esc(c.name)}</a><br><button class="btn danger sm" style="margin-top:6px" data-tog="${c.id}">Remove</button></th>`).join("")}</tr>
+ ${[["Domain",c=>esc(dom(c.d).name)],["Type",c=>c.type],["Location",c=>esc(c.city+", "+c.state)],["Frameworks",c=>tags(c.fw)],["Capabilities",c=>tags(c.caps)],["Researchers",c=>c.res],["Founded",c=>c.year],["Publications",c=>c.pub],["Patents",c=>c.pat],["Funding",c=>FUND[c.fund]],["TRL (1–9)",c=>`<b>${c.trl}</b>${seg(c.trl,9,"t")}`],["MRL (1–10)",c=>`<b>${c.mrl}</b>${seg(c.mrl,10,"m")}`]].map(([n,f])=>`<tr><td><b>${n}</b></td>${L.map(c=>`<td>${f(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+ return `<div class="pagehead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Compare</div><h1>Compare companies</h1><p>Evaluate domain, frameworks and readiness side by side.</p></div></div><section class="s"><div class="wrap">${body}</div></section>`},
+guide(){return `<div class="pagehead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / TRL and MRL guide</div><h1>Readiness levels explained</h1><p>How technology and manufacturing maturity are defined and how TechnoSearch estimates them.</p></div></div>
+<section class="s"><div class="wrap"><div class="grid g2"><div><h2 style="margin-bottom:12px">Technology Readiness Level</h2><div class="tw"><table><tr><th>TRL</th><th>Description</th></tr><tr><td>1–2</td><td>Basic principles observed; technology concept formulated</td></tr><tr><td>3–4</td><td>Experimental proof of concept; validated in a laboratory environment</td></tr><tr><td>5–6</td><td>Validated and demonstrated in a relevant environment</td></tr><tr><td>7–8</td><td>System prototype demonstrated and qualified in an operational environment</td></tr><tr><td>9</td><td>Actual system proven in an operational environment</td></tr></table></div></div>
+<div><h2 style="margin-bottom:12px">Manufacturing Readiness Level</h2><div class="tw"><table><tr><th>MRL</th><th>Description</th></tr><tr><td>1–3</td><td>Manufacturing implications identified; concepts proven</td></tr><tr><td>4–6</td><td>Capability demonstrated in laboratory and prototype environments</td></tr><tr><td>7–8</td><td>Pilot line capability; low-rate initial production</td></tr><tr><td>9–10</td><td>Full-rate production demonstrated with lean practices</td></tr></table></div></div></div>
+<div class="box" style="margin-top:20px"><h3>Scoring methodology</h3><p>Scores are produced by a weighted rule-based function over publicly observable signals, <b>R̂ = clip(Σ wᵢ sᵢ)</b>, then mapped to the TRL or MRL range. Publications and patents contribute to lower and mid TRL; a public product or pilot deployment to mid and high TRL; manufacturing partnerships to higher MRL; and funding stage, team size and company age act as secondary signals.</p><p class="note">The scorer is interpretable and can later be replaced by a supervised model trained on expert-labelled examples. Estimates are not a substitute for an audited readiness assessment.</p></div></div></section>`},
+about(){const P=[["Soumyajyoti Routh","SR"],["Harshit Singh","HS"],["Vineet Kumar","VK"],["Veer Jain","VJ"]];
+ return `<div class="pagehead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / About</div><h1>About TechnoSearch</h1><p>A framework-aware, readiness-aware discovery platform for technology companies.</p></div></div>
+<section class="s"><div class="wrap"><div class="grid g2"><div class="box"><h3>The problem</h3><p>Researchers, students, investors and industry professionals need to find who works in a technical area, which frameworks they build on, and how mature their technology is. Existing directories are mostly static and keyword-based and do not classify entities by readiness.</p></div>
+<div class="box"><h3>Our approach</h3><p>TechnoSearch combines a structured dataset, a rule-based TRL/MRL estimator and a natural-language semantic search layer, with filters for domain, framework, TRL and MRL, and a side-by-side comparison view.</p></div></div>
+<div class="box" style="margin-top:16px"><h3>Inspired by TechSagar</h3><p>TechSagar is India’s national technology capability repository, conceived by the Office of the National Cyber Security Coordinator with the Data Security Council of India. Public sources describe it as covering 25 technology areas, listing industry, startup, academic, research and individual-researcher entities, and enabling drill-down through more than 3,000 niche capabilities. TechnoSearch complements this domain-based discovery with framework-level filtering and standardized readiness scoring.</p><a class="btn alt sm" href="https://www.techsagar.in/" target="_blank" rel="noopener">Visit TechSagar</a></div>
+<div class="sh" style="margin-top:44px"><div><h2>Project team</h2><p>Department of Computer Science and Engineering, Noida International University. Guide: Mr. Puneet Kumar Yadav.</p></div></div>
+<div class="team">${P.map(p=>`<div class="box person"><div class="av">${p[1]}</div><b>${p[0]}</b><br><span class="note">B.Tech, CSE</span></div>`).join("")}</div>
+<div class="box" style="margin-top:24px"><h3>Technology stack</h3><p class="note">This web prototype runs entirely in the browser. The proposed production stack is:</p>${tags(["React / Next.js","Tailwind CSS","FastAPI or Express","PostgreSQL or MongoDB","Sentence-BERT embeddings","FAISS vector search"])}</div></div></section>`},
+admin(){const rec=[...companies].reverse().slice(0,40);
+ return `<div class="pagehead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Admin</div><h1>Administration</h1><p>Add, update or remove records. TRL and MRL are estimated automatically. Changes last for this session.</p></div></div>
+<section class="s"><div class="wrap"><div class="box"><h3>Add a company</h3><form class="form" id="af" style="margin-top:12px">
+<div><label class="l">Name</label><input class="inp" id="an" required></div><div><label class="l">Domain</label><select class="inp" id="ad">${DOMS.map(d=>`<option value="${d.i}">${esc(d.name)}</option>`).join("")}</select></div>
+<div><label class="l">Entity type</label><select class="inp" id="at">${TYPES.map(t=>`<option>${t}</option>`).join("")}</select></div><div><label class="l">City</label><input class="inp" id="ac" value="Noida"></div>
+<div><label class="l">Frameworks (comma separated)</label><input class="inp" id="afw"></div><div><label class="l">Capabilities (comma separated)</label><input class="inp" id="acp"></div>
+<div><label class="l">Researchers</label><input class="inp" id="ar" type="number" value="20"></div><div><label class="l">Founded</label><input class="inp" id="ay" type="number" value="2018"></div>
+<div><label class="l">Publications</label><input class="inp" id="ap" type="number" value="5"></div><div><label class="l">Patents</label><input class="inp" id="apt" type="number" value="2"></div>
+<div><label class="l">Funding stage</label><select class="inp" id="afu">${FUND.map((f,i)=>`<option value="${i}">${f}</option>`).join("")}</select></div><div></div>
+<label class="ck"><input type="checkbox" id="apr"> Public product</label><label class="ck"><input type="checkbox" id="api"> Pilot deployment</label><label class="ck"><input type="checkbox" id="amf"> Manufacturing partner</label>
+<div style="grid-column:1/-1"><button class="btn">Add company</button></div></form></div>
+<h2 style="margin:36px 0 14px">Recent records</h2><div class="tw" style="max-height:480px;overflow:auto"><table><tr><th>Name</th><th>Domain</th><th>Type</th><th>TRL</th><th>MRL</th><th></th></tr>${rec.map(c=>`<tr><td><a href="#company-${c.id}">${esc(c.name)}</a></td><td>${esc(dom(c.d).name)}</td><td>${c.type}</td><td>${c.trl}</td><td>${c.mrl}</td><td><button class="btn danger sm" data-del="${c.id}">Delete</button></td></tr>`).join("")}</table></div></div></section>`}
+};
+function domCard(d){const n=companies.filter(c=>c.d===d.i);return `<a class="card dcard" href="#domain-${d.i}" style="color:inherit"><div class="ban" ${BAN(d.i)}>${PAT(d.i)}${ICON(d.i)}</div><div class="body"><h3>${esc(d.name)}</h3><div class="meta"><span>${n.length} entities</span><span>Avg TRL ${avg(n,c=>c.trl)}</span></div><div>${tags(d.caps.slice(0,2))}</div></div></a>`}
+// ---------- directory rendering ----------
+function fwOpts(){const set=new Set(companies.filter(c=>S.d<0||c.d===S.d).flatMap(c=>c.fw));if(!set.has(S.fw))S.fw="";$("ff").innerHTML='<option value="">All frameworks</option>'+[...set].sort().map(f=>`<option ${f===S.fw?"selected":""}>${esc(f)}</option>`).join("")}
+function drawRes(){const r=results(),n=S.page*18;$("cnt").textContent=`${r.length} result${r.length===1?"":"s"}`+(S.q?` for “${S.q}”`:"");
+ $("res").innerHTML=r.length?`<div class="grid g3">${r.slice(0,n).map(x=>cardHTML(x.c)).join("")}</div>${r.length>n?`<div class="more"><button class="btn alt" id="more">Load more (${r.length-n} remaining)</button></div>`:""}`:`<div class="empty">No companies match these filters. Try widening the TRL/MRL range, choosing another framework or simplifying your query.</div>`}
+// ---------- router ----------
+function route(){const m=(location.hash||"#home").slice(1).match(/^([a-z]+)(?:-(\d+))?$/),p=m&&PAGES[m[1]]?m[1]:"home",id=m&&m[2]!=null?+m[2]:null;
+ $("app").innerHTML=PAGES[p](id);if(p==="companies"){fwOpts();drawRes()}
+ document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===(p==="domain"?"domains":p==="company"?"companies":p)));
+ $("nav").classList.remove("open");$("cc").textContent=sel.size;window.scrollTo(0,0);document.title=p==="home"?"TechnoSearch – Technology Company Discovery and TRL/MRL Assessment":"TechnoSearch – "+p[0].toUpperCase()+p.slice(1)}
+function go(h){if(location.hash==="#"+h)route();else location.hash=h}
+// ---------- events ----------
+document.addEventListener("click",e=>{const t=e.target;let x;
+ if(x=t.closest("[data-cmp]")){const i=+x.dataset.cmp;sel.has(i)?sel.delete(i):sel.add(i);$("cc").textContent=sel.size;return}
+ if(x=t.closest("[data-tog]")){const i=+x.dataset.tog;sel.has(i)?sel.delete(i):sel.add(i);const y=window.scrollY;route();window.scrollTo(0,y);return}
+ if(x=t.closest("[data-ex]")){S.q=x.dataset.ex;S.page=1;go("companies");return}
+ if(x=t.closest("[data-fw]")){S.d=+x.dataset.d;S.fw=x.dataset.fw;S.page=1;go("companies");return}
+ if(x=t.closest("[data-del]")){if(confirm("Delete this record?")){const i=+x.dataset.del;companies=companies.filter(c=>c.id!==i);sel.delete(i);route()}return}
+ if(t.id==="more"){S.page++;drawRes();return}
+ if(t.id==="dgo"){S.q=$("dq").value;S.page=1;drawRes();return}
+ if(t.id==="reset"){Object.assign(S,{q:"",d:-1,fw:"",type:"",t1:1,t2:9,m1:1,m2:10,sort:"rel",page:1});route();return}
+ if(t.id==="theme"){const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dk?"light":"dark";return}
+ if(t.id==="burger"){$("nav").classList.toggle("open")}});
+document.addEventListener("change",e=>{const t=e.target,id=t.id;if(!$("res"))return;
+ if(id==="fd"){S.d=+t.value;S.fw="";fwOpts()}else if(id==="ff")S.fw=t.value;else if(id==="ft")S.type=t.value;else if(id==="fs")S.sort=t.value;
+ else if(["t1","t2","m1","m2"].includes(id))S[id]=+t.value||(id.endsWith("1")?1:id[0]==="t"?9:10);else return;S.page=1;drawRes()});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="dq"){S.q=e.target.value;S.page=1;drawRes()}});
+document.addEventListener("submit",e=>{e.preventDefault();const t=e.target;
+ if(t.id==="hs"){S.q=$("hq").value;S.page=1;go("companies")}
+ if(t.id==="af"){const name=$("an").value.trim(),cs=s=>$(s).value.split(",").map(x=>x.trim()).filter(Boolean),d=+$("ad").value,ct=$("ac").value.trim()||"India";
+  companies.push(mk({name,d,type:$("at").value,fw:cs("afw").length?cs("afw"):["Custom"],caps:cs("acp").length?cs("acp"):[DOMS[d].caps[0]],city:ct,state:"India",res:+$("ar").value||0,year:+$("ay").value||2020,pub:+$("ap").value||0,pat:+$("apt").value||0,fund:+$("afu").value,prod:$("apr").checked,pilot:$("api").checked,mfg:$("amf").checked,
+  desc:`${name} is a ${$("at").value.toLowerCase()} based in ${ct}, working in ${DOMS[d].name.toLowerCase()}. Added by an administrator.`}));go("company-"+uid)}});
+window.addEventListener("hashchange",route);
+$("logo").innerHTML=LOGO(34)+"<div>Techno<span>Search</span></div>";$("flogo").innerHTML=LOGO(28)+"<div>Techno<span>Search</span></div>";
+route();
+</script>
+</body>
+</html>
